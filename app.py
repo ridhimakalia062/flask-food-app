@@ -3,6 +3,10 @@ import sqlite3
 import os
 
 app = Flask(__name__)
+@app.route("/health")
+def health():
+    return "OK"
+
 app.secret_key = "my_super_secret_key"
 
 
@@ -40,7 +44,10 @@ def init_db():
     conn.commit()
     conn.close()
 
-init_db()
+@app.before_first_request
+def initialize_database():
+    init_db()
+
 
 
 
