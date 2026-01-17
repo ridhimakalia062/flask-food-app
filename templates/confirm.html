@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmed</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <h1>✅ Order Confirmed</h1>
+
+    <h2>Thank you, {{ customer_name }}!</h2>
+
+    <p><strong>Food:</strong> {{ food_name }}</p>
+    <p><strong>Price:</strong> ₹{{ food_price }}</p>
+    <p><strong>Phone:</strong> {{ phone }}</p>
+    <p><strong>Address:</strong> {{ address }}</p>
+
+    <br>
+    <p>Your food will be delivered soon 🍔🍕</p>
+
+    <br>
+    <a href="/menu">Order More Food</a>
+
+</body>
+</html>

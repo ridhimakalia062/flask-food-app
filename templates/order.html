@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <h1>🧾 Order Details</h1>
+
+    {% if food %}
+        <h2>{{ food.name }}</h2>
+        <p>Price: ₹{{ food.price }}</p>
+
+        <img src="{{ url_for('static', filename=food.image) }}" width="200">
+
+        <br><br>
+        <form method="POST" action="/confirm">
+    <input type="hidden" name="food_name" value="{{ food.name }}">
+    <input type="hidden" name="food_price" value="{{ food.price }}">
+
+    <label>Name:</label><br>
+    <input type="text" name="customer_name" required><br><br>
+
+    <label>Phone:</label><br>
+    <input type="text" name="phone" required><br><br>
+
+    <label>Address:</label><br>
+    <textarea name="address" required></textarea><br><br>
+
+    <button type="submit">Place Order</button>
+</form>
+
+    {% else %}
+        <p>Food item not found.</p>
+    {% endif %}
+
+    <br><br>
+    <a href="/menu">⬅ Back to Menu</a>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+
+</head>
+<body>
+
+<h1>🧑‍💼 Admin Panel</h1>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Order ID</th>
+        <th>Items</th>
+        <th>Total</th>
+    </tr>
+
+    {% for order in orders %}
+<tr>
+    <td>{{ order[0] }}</td>
+    <td>{{ order[2] }} x {{ order[3] }}</td>
+    <td>₹{{ order[1] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
